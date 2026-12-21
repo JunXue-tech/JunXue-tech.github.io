@@ -468,10 +468,55 @@ and
     max-width: 380px;
   }
 
-  /* Leave room for the venue badge above the plot legend. */
-  .paper-figure img[src$="/mmlombard-fld.png"] {
-    box-sizing: border-box;
-    padding-top: 2.1rem;
+  .paper-box.framework {
+    padding: 1rem 0;
+    container-type: inline-size;
+  }
+
+  .framework .paper-figure,
+  .framework .paper-box-image,
+  .framework .paper-box-image img {
+    max-width: none;
+  }
+
+  .framework .paper-badge {
+    position: static;
+    display: table;
+    margin-bottom: 0.2rem;
+  }
+
+  .framework .paper-figure a {
+    display: block;
+    cursor: zoom-in;
+  }
+
+  .framework .publication-title-link {
+    display: block;
+    text-wrap: balance;
+  }
+
+  .framework .publication-venue {
+    white-space: nowrap;
+  }
+
+  @container (min-width: 56.01rem) {
+    .framework .publication-title-link { font-size: 1.06rem; margin-bottom: 0.25rem; }
+  }
+
+  @media (min-width: 48em) {
+    .framework .paper-box-image { width: 44%; }
+    .framework .paper-box-text { width: 56%; padding-left: 1.25rem; }
+  }
+
+  @container (min-width: 40rem) and (max-width: 56rem) {
+    .framework .publication-citation,
+    .framework .publication-summary {
+      font-size: 0.92rem;
+      line-height: 1.4;
+      margin-bottom: 0.3rem;
+    }
+    .framework .publication-summary { margin-left: 0.5rem; }
+    .framework .publication-resources { margin-top: 0.3rem; }
   }
 
   .paper-badge {
@@ -1244,9 +1289,9 @@ and
       corresponding: ["Yanzhen Ren"],
       major: true,
       badge: "AAAI 2027",
-      image: "images/publications/mmlombard-fld.png",
-      imageAlt: "Mouth opening, lip velocity and jaw displacement for the same speaker in quiet and noisy conditions.",
-      compactImage: true,
+      image: "images/publications/mmlombard-fld.png?v=3",
+      imageAlt: "MMLombard-FLD Figure 3. The Lombard effect, system overview and four stages of audiovisual face liveness detection.",
+      framework: true,
       summary: "MMLombard-FLD checks whether a speaker’s voice, lip movements and jaw motion change together as background noise increases. On DB-MMLS, it achieves equal error rates of 0% for replay attacks and 0.45% for deepfakes.",
       resources: [
         { type: "demo", label: "Demo", shortName: "MMLombard-FLD", url: "https://www.junxue.tech/mmlombard/#genuine" }
@@ -1500,16 +1545,22 @@ and
       })
       .join("");
 
-    return `
-      <article class="paper-box${paper.compactImage ? " compact-image" : ""}${paper.venue === "Interspeech 2026" ? " interspeech-2026" : ""}">
-        <div class="paper-box-image">
-          <div class="paper-figure">
-            <span class="paper-badge">${escapeHtml(paper.badge)}</span>
-            <img
+    const badge = `<span class="paper-badge">${escapeHtml(paper.badge)}</span>`;
+    const figure = `<img
               src="${escapeHtml(paper.image)}"
               alt="${escapeHtml(paper.imageAlt || `Main figure from ${paper.title}`)}"
               loading="lazy"
-            >
+            >`;
+    const artwork = paper.framework
+      ? `<a href="${escapeHtml(paper.image)}" target="_blank" rel="noopener" aria-label="View full-size figure for ${escapeHtml(paper.title)}">${figure}</a>`
+      : figure;
+
+    return `
+      <article class="paper-box${paper.compactImage ? " compact-image" : ""}${paper.venue === "Interspeech 2026" ? " interspeech-2026" : ""}${paper.framework ? " framework" : ""}">
+        <div class="paper-box-image">
+          <div class="paper-figure">
+            ${badge}
+            ${artwork}
           </div>
         </div>
 
