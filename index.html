@@ -280,6 +280,7 @@ and
 
 <div class="scrollable" tabindex="0" aria-label="News updates">
 <ul>
+  <li><em>11.2026</em>, Our paper <a href="https://www.junxue.tech/mmlombard/">MMLombard-FLD: Multimodal Lombard Effect for Face Liveness Detection</a> was accepted at AAAI 2027. [<a href="https://www.junxue.tech/mmlombard/#genuine">Demo</a>]</li>
   <li>
   <em>09.2026</em>, We are organizing the
   <a href="https://www.junxue.tech/rtc-sdd-challenge/">
@@ -465,6 +466,12 @@ and
   .paper-box.compact-image .paper-figure {
     width: 84%;
     max-width: 380px;
+  }
+
+  /* Leave room for the venue badge above the plot legend. */
+  .paper-figure img[src$="/mmlombard-fld.png"] {
+    box-sizing: border-box;
+    padding-top: 2.1rem;
   }
 
   .paper-badge {
@@ -1215,6 +1222,35 @@ and
       equalContribution: [],
       corresponding: ["Zhao Lv", "Jianhua Tao"],
       major: false
+    },
+    {
+      date: "2027-02",
+      venue: "AAAI 2027",
+      status: "Conference Paper",
+      title: "MMLombard-FLD: Multimodal Lombard Effect for Face Liveness Detection",
+      url: "https://www.junxue.tech/mmlombard/",
+      authors: [
+        "Jun Xue",
+        "Yihuan Huang",
+        "Yanzhen Ren",
+        "Yi Chai",
+        "Guangxiang Feng",
+        "Zhuolin Yi",
+        "Zicheng Su",
+        "Chi Zhang",
+        "Haolin Wang"
+      ],
+      equalContribution: [],
+      corresponding: ["Yanzhen Ren"],
+      major: true,
+      badge: "AAAI 2027",
+      image: "images/publications/mmlombard-fld.png",
+      imageAlt: "Mouth opening, lip velocity and jaw displacement for the same speaker in quiet and noisy conditions.",
+      compactImage: true,
+      summary: "MMLombard-FLD checks whether a speaker’s voice, lip movements and jaw motion change together as background noise increases. On DB-MMLS, it achieves equal error rates of 0% for replay attacks and 0.45% for deepfakes.",
+      resources: [
+        { type: "demo", label: "Demo", shortName: "MMLombard-FLD", url: "https://www.junxue.tech/mmlombard/#genuine" }
+      ]
     }
   ];
 
@@ -1362,12 +1398,12 @@ and
   };
 
   const detailedPublications = publications.map((paper, index) => ({
-    ...paper,
     image: publicationImages[paper.title],
     badge: publicationBadges[index],
     summary: publicationSummaries[index],
     resources: publicationResources[paper.title] || [],
-    compactImage: compactImageTitles.has(paper.title)
+    compactImage: compactImageTitles.has(paper.title),
+    ...paper
   }));
 
   const ownerName = "Jun Xue";
@@ -1418,11 +1454,7 @@ and
       isCorresponding ? "<sup>†</sup>" : ""
     ].join("");
 
-    return `
-      <span class="${classes}">
-        ${escapeHtml(name)}${markers}
-      </span>
-    `.trim();
+    return `<span class="${classes}">${escapeHtml(name)}${markers}</span>`;
   };
 
   const renderPaper = (paper) => {
@@ -1475,7 +1507,7 @@ and
             <span class="paper-badge">${escapeHtml(paper.badge)}</span>
             <img
               src="${escapeHtml(paper.image)}"
-              alt="Main figure from ${escapeHtml(paper.title)}"
+              alt="${escapeHtml(paper.imageAlt || `Main figure from ${paper.title}`)}"
               loading="lazy"
             >
           </div>
