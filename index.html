@@ -492,15 +492,12 @@ and
 
   .framework .publication-title-link {
     display: block;
-    text-wrap: balance;
+    margin-bottom: 0.25rem;
+    text-wrap: pretty;
   }
 
   .framework .publication-venue {
     white-space: nowrap;
-  }
-
-  @container (min-width: 56.01rem) {
-    .framework .publication-title-link { font-size: 1.06rem; margin-bottom: 0.25rem; }
   }
 
   @media (min-width: 48em) {
@@ -1292,7 +1289,7 @@ and
       image: "images/publications/mmlombard-fld.png?v=3",
       imageAlt: "MMLombard-FLD Figure 3. The Lombard effect, system overview and four stages of audiovisual face liveness detection.",
       framework: true,
-      summary: "MMLombard-FLD checks whether a speaker’s voice, lip movements and jaw motion change together as background noise increases. On DB-MMLS, it achieves equal error rates of 0% for replay attacks and 0.45% for deepfakes.",
+      summary: "In noisy environments, speakers instinctively raise their voices and make larger lip and jaw movements. MMLombard-FLD uses this coordinated response, known as the multimodal Lombard effect, as a cue for face liveness detection.",
       resources: [
         { type: "demo", label: "Demo", shortName: "MMLombard-FLD", url: "https://www.junxue.tech/mmlombard/#genuine" }
       ]
